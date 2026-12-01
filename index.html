@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e9e4ff">
+  <title>Lucky Star</title>
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/tag.css">
+  <link rel="stylesheet" href="css/answer.css">
+  <link rel="stylesheet" href="css/travel.css">
+  <link rel="stylesheet" href="css/dance.css">
+  <link rel="stylesheet" href="css/last.css">
+</head>
+<body>
+  <nav class="tab-bar" id="tabBar">
+    <button class="tab-btn active" data-tab="tag">詞條摘錄</button>
+    <button class="tab-btn" data-tab="answer">答案狼人殺</button>
+    <button class="tab-btn" data-tab="travel">一起旅行吧</button>
+    <button class="tab-btn" data-tab="dance">蒙面舞會</button>
+    <button class="tab-btn" data-tab="last">我們約會吧</button>
+  </nav>
+
+  <div class="tab-panels">
+    <div class="tab-panel active" id="panel-tag" data-tab="tag"></div>
+    <div class="tab-panel" id="panel-answer" data-tab="answer"></div>
+    <div class="tab-panel" id="panel-travel" data-tab="travel"></div>
+    <div class="tab-panel" id="panel-dance" data-tab="dance"></div>
+    <div class="tab-panel" id="panel-last" data-tab="last"></div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/tag.js"></script>
+  <script src="js/answer.js"></script>
+  <script src="js/travel.js"></script>
+  <script src="js/dance.js"></script>
+  <script src="js/last.js"></script>
+</body>
+</html>

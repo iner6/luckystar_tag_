@@ -1,0 +1,120 @@
+/* ===== Lucky Star – Shared / Tab Bar ===== */
+:root {
+  --ls-ink: #514b70;
+  --ls-purple: #8b79c2;
+  --ls-purple-deep: #6f5da8;
+  --ls-bg: #e8e9fb;
+  --ls-font: "Microsoft JhengHei", "Microsoft YaHei", "Noto Sans SC", "PingFang SC", sans-serif;
+  font-family: var(--ls-font);
+  font-weight: 400;
+  color: var(--ls-ink);
+  background: var(--ls-bg);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  min-width: 320px;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 15% 18%, rgba(255,255,255,.9), transparent 28%),
+    linear-gradient(160deg, #e6e5fb, #f7edf8 55%, #dfeefa);
+}
+
+button { -webkit-tap-highlight-color: transparent; }
+
+/* ===== Tab Bar ===== */
+.tab-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  gap: 0;
+  padding: 0;
+  background: rgba(251, 249, 255, .92);
+  border-bottom: 1px solid rgba(125, 108, 177, .22);
+  box-shadow: 0 4px 20px rgba(80, 69, 126, .10);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab-bar::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 6px 10px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #7a7395;
+  font-family: inherit;
+  font-size: clamp(12px, 3.2vw, 15px);
+  font-weight: 500;
+  letter-spacing: .06em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+  position: relative;
+}
+
+.tab-btn:hover {
+  color: #5e537f;
+  background: rgba(231, 224, 255, .3);
+}
+
+.tab-btn.active {
+  color: #574975;
+  border-bottom-color: #8b79c2;
+  background: rgba(231, 224, 255, .22);
+}
+
+/* ===== Tab Panels ===== */
+.tab-panels {
+  flex: 1;
+  position: relative;
+}
+
+.tab-panel {
+  display: none;
+  width: 100%;
+  min-height: calc(100svh - 48px);
+}
+
+.tab-panel.active {
+  display: block;
+  animation: panelFadeIn .25s ease;
+}
+
+@keyframes panelFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ===== Responsive ===== */
+@media (min-width: 541px) {
+  .tab-bar {
+    justify-content: center;
+    border-radius: 0;
+  }
+  .tab-btn {
+    flex: 0 1 auto;
+    padding: 14px 20px 12px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
